@@ -26,4 +26,8 @@ app.use((err, _, res, __) => {
   res.status(500).json({ error: err.message });
 });
 
-app.listen(PORT, () => console.log(`🚀 Backend running → http://localhost:${PORT}`));
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`🚀 Backend running → http://localhost:${PORT}`));
+}
+
+module.exports = app;
